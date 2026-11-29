@@ -1,0 +1,14 @@
+{
+  "name": "soul-lab-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "灵魂研究所 Soul Lab —— 趣味人格与城市探索静态站点（无后端）",
+  "scripts": {
+    "dev": "node server.js public 4173",
+    "build": "node build.js",
+    "preview": "node server.js dist 4173"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

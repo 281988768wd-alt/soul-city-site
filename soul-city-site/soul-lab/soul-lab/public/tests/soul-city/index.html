@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你的灵魂老家在哪座城市 · 48题趣味人格测试</title>
+<meta name="description" content="48道生活化选择题，在47座城市里找到你的灵魂老家。趣味人格测试，非专业心理诊断。">
+<meta name="theme-color" content="#FBF7EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/css/test.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main id="app">
+
+<!-- ===== 视图：封面 ===== -->
+<section id="view-cover" class="view is-active">
+  <div class="wrap cover">
+    <div class="brandbar">
+      <a class="lab-back" href="/">← 灵魂研究所 SOUL LAB</a>
+      <span>48 QUESTIONS<span class="dot"></span>47 CITIES</span>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <svg viewBox="0 0 560 300" fill="none">
+        <ellipse cx="280" cy="150" rx="250" ry="112" stroke="#8E9B83" stroke-opacity=".35" stroke-width=".8"/>
+        <ellipse cx="280" cy="150" rx="196" ry="88" stroke="#8E9B83" stroke-opacity=".22" stroke-width=".8"/>
+        <ellipse cx="280" cy="150" rx="120" ry="280" stroke="#8E9B83" stroke-opacity=".14" stroke-width=".8"/>
+        <circle cx="280" cy="150" r="2.2" fill="#8FA383"/>
+        <circle cx="86" cy="196" r="1.4" fill="#8E9B83"/>
+        <circle cx="470" cy="104" r="1.6" fill="#8E9B83"/>
+        <circle cx="356" cy="242" r="1.2" fill="#6F8567"/>
+        <circle cx="196" cy="62" r="1.2" fill="#6F8567"/>
+      </svg>
+    </div>
+    <div class="cover-main">
+      <div class="kicker">Where does your soul belong</div>
+      <h1>你的灵魂老家<br>在哪座城市<span class="thin">四十七座城，只有一座认得你</span></h1>
+      <p class="lede">这不是考试，也不是心理诊断。四十八道关于日常、社交、处事与偏好的选择题，帮你在世界地图上，找到那个<em>一落地就觉得对</em>的地方。</p>
+    </div>
+    <div class="meta"><span>48 道题</span><span>约 6 分钟</span><span>无需登录</span></div>
+    <div class="btn-row">
+      <button class="btn" id="btn-start">开始寻找 <span class="arrow">→</span></button>
+    </div>
+    <div class="resume" id="resume-box">上次答到第 <b id="resume-n">0</b> 题，<button id="btn-resume">继续作答</button></div>
+    <p class="foot-note">本测试为趣味人格内容，结果仅供娱乐与自我观察<br>请跟着第一反应选，不要替自己“想一个更好的答案”</p>
+  </div>
+</section>
+
+<!-- ===== 视图：答题 ===== -->
+<section id="view-quiz" class="view">
+  <div class="wrap quiz">
+    <div class="qhead">
+      <span class="brand">灵魂老家</span>
+      <span class="count" id="qcount">01 / 48</span>
+    </div>
+    <div class="progress"><i id="bar-fill"></i></div>
+    <div class="qcard" id="qcard">
+      <div class="blocktag" id="qblock">日常习惯</div>
+      <div class="qbody">
+        <h2 class="qtext" id="qtext">题目</h2>
+        <p class="qhint" id="qhint">选最接近你的那一个，不必纠结</p>
+        <div class="options" id="qoptions"></div>
+      </div>
+    </div>
+    <div class="qfoot">
+      <button class="back" id="btn-back">← 上一题</button>
+      <span class="tip">凭直觉选，答案没有对错</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：计算中 ===== -->
+<section id="view-loading" class="view">
+  <div class="wrap loading">
+    <div class="radar" aria-hidden="true">
+      <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="sweep"></div><div class="core"></div>
+    </div>
+    <h2>正在为你定位灵魂坐标</h2>
+    <p>47 CITIES · CALCULATING</p>
+  </div>
+</section>
+
+<!-- ===== 视图：结果 ===== -->
+<section id="view-result" class="view">
+  <div class="wrap result">
+    <div class="report-head">
+      <span>SOUL HOMETOWN REPORT</span>
+      <span id="report-date">2026</span>
+    </div>
+
+    <div class="result-card" id="result-card">
+      <div class="rc-top">
+        <div>
+          <div class="city-rank" id="city-rank">CITY 07 / 47</div>
+          <h2 class="city-zh" id="city-zh">城市</h2>
+          <div class="city-en" id="city-en">CITY</div>
+          <div class="city-region" id="city-region">地区</div>
+        </div>
+        <div class="ring">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(51,48,42,.1)" stroke-width="1.4"/>
+            <circle id="ring-arc" cx="50" cy="50" r="42" fill="none" stroke="#8FA383" stroke-width="3" stroke-linecap="round"
+              stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1s cubic-bezier(.22,.61,.24,1)"/>
+          </svg>
+          <div class="num"><span id="match-num">0</span>%<small>MATCH</small></div>
+        </div>
+      </div>
+
+      <blockquote class="quote" id="city-line">专属文案</blockquote>
+      <div class="tags" id="city-tags"></div>
+
+      <div class="divider"></div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="idx">01</span><h3>性格特点</h3></div>
+        <p id="city-traits"></p>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="idx">02</span><h3>为什么是这座城</h3></div>
+        <p id="city-why"></p>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="idx">03</span><h3>隐藏优势</h3></div>
+        <p id="city-edge"></p>
+      </div>
+      <div class="sec egg">
+        <div class="sec-h"><span class="idx">04</span><h3>趣味彩蛋</h3></div>
+        <p id="city-egg"></p>
+      </div>
+
+      <div class="axes">
+        <div class="sec-h"><span class="idx">05</span><h3>你的六维人格</h3></div>
+        <div id="axis-list"></div>
+      </div>
+
+      <div class="second">
+        <span class="label">Second hometown</span>
+        <span class="val" id="second-city">— <span>—</span></span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="btn-poster">生成专属海报 ↗</button>
+      <div class="sub">
+        <button class="btn ghost" id="btn-copy">复制分享文案</button>
+        <button class="btn ghost" id="btn-restart">再测一次</button>
+      </div>
+    </div>
+    <p class="sharehint">小红书 / 朋友圈：保存卡片后直接发图<br>或截图结果页，配一句你的专属文案</p>
+    <p class="report-foot">趣味人格测试 · 非专业心理诊断<br>城市形象仅为创作设定，不构成任何评价</p>
+    <p class="lab-more"><a href="/">← 回到灵魂研究所，看看其他测试</a></p>
+  </div>
+</section>
+</main>
+
+<div class="poster-modal" id="poster-modal" aria-hidden="true">
+  <div class="poster-panel" role="dialog" aria-modal="true" aria-label="分享卡片预览">
+    <div class="poster-head">
+      <span class="label">分享卡片预览</span>
+      <span class="meta">3:4 · 1080 × 1440</span>
+      <button class="poster-x" id="btn-poster-close" type="button" aria-label="关闭预览">×</button>
+    </div>
+    <div class="poster-frame"><img id="poster-img" alt="灵魂老家测试结果卡片"></div>
+    <div class="poster-actions">
+      <button class="btn" id="btn-poster-save" type="button">保存高清 PNG ↓</button>
+    </div>
+    <p class="poster-tip">下载为 1080 × 1440 高清 PNG，中文不会裁切；手机端也可长按图片保存</p>
+  </div>
+</div>
+
+
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
